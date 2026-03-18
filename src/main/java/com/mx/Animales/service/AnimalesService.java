@@ -45,5 +45,15 @@ public class AnimalesService implements IAnimalesService {
 		
 		return dao.findAll(Sort.by(Sort.Direction.ASC, "id"));
 	}
+	//METODOS PERSONALIZADOS
+	public Animales buscarPorNombre(String nombre) {
+		return dao.findByNombreIgnoreCase(nombre);
+		
+	}
+	
+	public List<Animales> buscarPorTipo(String tipo){
+		return dao.findByTipoIgnoreCase(tipo);
+	}
+	
 
 }
